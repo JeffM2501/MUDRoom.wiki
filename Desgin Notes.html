@@ -1,0 +1,25 @@
+<div class="wikidoc">
+<h2>IO Interface</h2>
+<p>The IO interface determines where messages go and come from.</p>
+<p>It will be used by input and output formaters to pass some form of data to and from the client.</p>
+<p>Depending on the client type and connection the IO interface will maintain a pool of threads to handle various network connections.</p>
+<h3>Network IO</h3>
+<p>Networking will be able to work in multiple modes and multiple formats on the same server host.</p>
+<ul>
+<li>Telnet </li><li>HTTP/HTTPS </li><li>Custom TPC or UDP Protocol </li></ul>
+<h3>Threading</h3>
+<p>Each network connection will have several threading models available to it depending on what type of processing and latency it requires.</p>
+<ul>
+<li>One Thread Per Port </li><li>One Thread per port for inbound connections, then thread pooling for player data
+</li></ul>
+<h2>IO Formaters</h2>
+<p>IO formaters will manage the interface between the parser/describer and the player connetion.</p>
+<p>The formater will be the only thing that directly interacts with the IO interface.</p>
+<p>Sample formater/IO combinations can include</p>
+<ul>
+<li>Simple ASCII and Telnet </li><li>Simple ASCII and ConsoleIO </li><li>ANSI Color and Telnet </li><li>HTML and HTTP </li><li>Direct Binary Message and UDP (for custom graphical client) </li></ul>
+<p>The IO Interface will pick an IO formater that matches it's input type and will return a standardized command stream for the game system to process. IO systems that rely on text such as telnet will make use of the Parser system to build up the command stream.</p>
+<h3>Threading</h3>
+<p>Since multiple IO systems may use the same formater and formaters that use parsers that can take noticeable processing time, formaters will make use of thread pools to process tasks. Formating tasks will be pushed into pools in a FIFO style system and then
+ pushed to ether the output or command processing system when they are complete.</p>
+</div><div class="ClearBoth"></div>
